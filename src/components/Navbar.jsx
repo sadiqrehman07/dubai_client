@@ -39,8 +39,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navClass}`}>
-      <div className="container mx-auto px-4 lg:px-8 flex items-center justify-between">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navClass} pointer-events-none`}>
+      <div className="pointer-events-auto container mx-auto px-4 lg:px-8 flex items-center justify-between">
         <a href="#home" className="flex flex-col leading-tight">
           <span
             className={`text-xs sm:text-sm font-bold tracking-wider ${
@@ -143,14 +143,19 @@ export default function Navbar() {
           </motion.a>
         </div>
 
-        <div className="flex lg:hidden items-center gap-3">
+        <div className="flex lg:hidden items-center gap-3 pointer-events-auto">
           <ThemeToggle />
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className={`p-2 rounded-lg ${
-              scrolled ? 'text-slate-800 dark:text-white' : 'text-white'
+            onClick={() => {
+              console.log('Menu toggled. Current state:', mobileOpen, '-> New state:', !mobileOpen);
+              setMobileOpen(!mobileOpen);
+            }}
+            className={`p-2.5 rounded-lg transition-colors duration-200 ${
+              scrolled ? 'text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800' : 'text-white hover:bg-white/10'
             }`}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            style={{ pointerEvents: 'auto', touchAction: 'auto' }}
           >
             {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
@@ -163,28 +168,33 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 overflow-hidden"
+            transition={{ duration: 0.3 }}
+            className="lg:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 overflow-visible pointer-events-auto w-full"
           >
             <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-slate-700 dark:text-slate-200 font-medium py-2 hover:text-orange-500 transition-colors text-start"
+                  onClick={() => {
+                    console.log('Navigating to:', link.href);
+                    setMobileOpen(false);
+                  }}
+                  className="text-slate-700 dark:text-slate-200 font-medium py-2.5 px-2 hover:text-orange-500 transition-colors text-start rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 pointer-events-auto"
                 >
                   {t(getLinkKey(link.label))}
                 </a>
               ))}
               
               {/* Language Switcher in Mobile menu */}
-              <div className="flex items-center gap-3 py-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-3 py-4 border-t border-slate-100 dark:border-slate-800 pointer-events-auto">
                 <button
                   onClick={() => {
+                    console.log('Language changed to: en');
                     setLanguage('en');
                     setMobileOpen(false);
                   }}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
+                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer pointer-events-auto ${
                     language === 'en'
                       ? 'bg-orange-500 text-white border-orange-500 shadow-md'
                       : 'bg-transparent text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -194,10 +204,11 @@ export default function Navbar() {
                 </button>
                 <button
                   onClick={() => {
+                    console.log('Language changed to: ar');
                     setLanguage('ar');
                     setMobileOpen(false);
                   }}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
+                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer pointer-events-auto ${
                     language === 'ar'
                       ? 'bg-orange-500 text-white border-orange-500 shadow-md'
                       : 'bg-transparent text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -207,18 +218,22 @@ export default function Navbar() {
                 </button>
               </div>
 
-              <div className="flex flex-col gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+              <div className="flex flex-col gap-3 pt-3 border-t border-slate-200 dark:border-slate-700 pointer-events-auto">
                 <a
                   href={`tel:${COMPANY.phone}`}
-                  className="btn-glow flex items-center justify-center gap-2 px-4 py-3 rounded-full border-2 border-orange-500 text-orange-500 font-semibold"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-glow flex items-center justify-center gap-2 px-4 py-3 rounded-full border-2 border-orange-500 text-orange-500 font-semibold pointer-events-auto"
                 >
                   <FiPhone />
                   {t('navbar.call_now')}
                 </a>
                 <a
                   href="#contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="btn-glow text-center px-4 py-3 rounded-full bg-orange-500 text-white font-semibold"
+                  onClick={() => {
+                    console.log('Contact clicked');
+                    setMobileOpen(false);
+                  }}
+                  className="btn-glow text-center px-4 py-3 rounded-full bg-orange-500 text-white font-semibold pointer-events-auto"
                 >
                   {t('navbar.get_quote')}
                 </a>
